@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext, createContext } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent, useAnimationFrame, useInView } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useMotionValueEvent, useAnimationFrame, useInView } from 'framer-motion';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, BookOpen, Globe, Atom, Mic, PenTool } from 'lucide-react';
 import archive from './data/projects.json';
 import brands from './data/brands.json';
 import './styles.css';
@@ -11,12 +11,54 @@ const EASE = [0.22, 1, 0.36, 1];
 const categories = ['Semua', 'VFX', 'Film', '3D', 'Commercial', 'Photography', 'Visual', 'Manipulation', 'Websites'];
 const featured = ['wgGEoeSLR3g', '4iOvfP2j-qo', 'CYBERPUNK ENVIRONMENT'].map(key => archive.find(p => p.media === key || p.title === key)).filter(Boolean);
 const experiences = [
+  { date: 'SAAT INI', title: 'Mahasiswa', place: 'Institut Teknologi Sains Bandung', text: 'Menempuh pendidikan tinggi sebagai mahasiswa aktif di Institut Teknologi Sains Bandung serta meraih Medali Emas bidang Bahasa Indonesia pada Indonesian Science Competition (ISC) 2026.' },
   { date: '2025 · 1 TAHUN', title: 'Guru Pengajar (Pengabdian)', place: 'Pondok Pesantren Etihad', text: 'Menjalankan pengabdian sebagai guru pengajar di Pondok Pesantren Etihad selama satu tahun penuh pada tahun 2025.' },
 ];
-const milestones = [
-  { title: 'Pendidikan SMP', meta: 'Pondok Pesantren IIBS El-Azam' },
-  { title: 'Pendidikan SMA', meta: 'Pondok Pesantren IIBS El-Azam' },
-  { title: 'Pengabdian Guru Pengajar (1 Tahun)', meta: 'Pondok Pesantren Etihad · 2025' },
+const certificates = [
+  {
+    title: 'Piagam Medali Emas — Bahasa Indonesia',
+    year: '2026',
+    subtitle: 'Indonesian Science Competition (ISC) · Predikat A+',
+    image: './Asset/img/SERTIFIKAT/piagam-bahasa-indonesia-isc-2026.jpg',
+    pdf: './assets/aistudio/piag_Bahasa_Indonesia_-_ISC_2026_8d8b148e.pdf',
+    description: 'Piagam Penghargaan Peraih Medali Emas (Predikat A+) bidang Bahasa Indonesia jenjang Perguruan Tinggi pada Indonesian Science Competition (ISC) 2026 oleh Pusat Kejuaraan Sains Nasional (puskanas.id), Yogyakarta, 29 September 2026. No: 3108066/BHM-PUSKANAS/ISC/P/IX/2026.',
+  },
+  {
+    title: 'Sertifikat Peserta Aktif — Bahasa Indonesia',
+    year: '2026',
+    subtitle: 'Indonesian Science Competition (ISC) · Puskanas.id',
+    image: './Asset/img/SERTIFIKAT/sertifikat-bahasa-indonesia-isc-2026.jpg',
+    pdf: './assets/aistudio/cert_Bahasa_Indonesia_-_ISC_2026_10fcec73.pdf',
+    description: 'Sertifikat Peserta Aktif bidang Bahasa Indonesia jenjang Perguruan Tinggi pada Indonesian Science Competition (ISC) 2026 oleh Pusat Kejuaraan Sains Nasional (puskanas.id), Yogyakarta, 29 September 2026. No: 3108066/BHM-PUSKANAS/ISC/S/IX/2026.',
+  },
+  {
+    title: 'Sertifikat Peserta Aktif — Bahasa Inggris',
+    year: '2026',
+    subtitle: 'Indonesian Science Competition (ISC) · Puskanas.id',
+    image: './Asset/img/SERTIFIKAT/sertifikat-bahasa-inggris-isc-2026.jpg',
+    pdf: './assets/aistudio/cert_Bahasa_Inggris_-_ISC_2026_1084bc73.pdf',
+    description: 'Sertifikat Peserta Aktif bidang Bahasa Inggris jenjang Perguruan Tinggi pada Indonesian Science Competition (ISC) 2026 oleh Pusat Kejuaraan Sains Nasional (puskanas.id), Yogyakarta, 29 September 2026. No: 3108067/BHM-PUSKANAS/ISC/S/IX/2026.',
+  },
+];
+const awards = [
+  {
+    year: '2026',
+    title: 'Peraih Medali Emas — Bahasa Indonesia (Predikat A+)',
+    event: 'Piagam Penghargaan · Indonesian Science Competition (ISC) · Perguruan Tinggi',
+    cert: certificates[0],
+  },
+  {
+    year: '2026',
+    title: 'Sertifikat Peserta Aktif — Bahasa Indonesia',
+    event: 'Indonesian Science Competition (ISC) · Pusat Kejuaraan Sains Nasional · Perguruan Tinggi',
+    cert: certificates[1],
+  },
+  {
+    year: '2026',
+    title: 'Sertifikat Peserta Aktif — Bahasa Inggris',
+    event: 'Indonesian Science Competition (ISC) · Pusat Kejuaraan Sains Nasional · Perguruan Tinggi',
+    cert: certificates[2],
+  },
 ];
 
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
@@ -67,9 +109,9 @@ function Header({ enabled, onToggle }) {
   }, []);
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Sandi Oktaviana, beranda">SANDI<span>®</span></a>
-    <nav className="desktop-nav" aria-label="Navigasi utama">{[['portfolio', 'Karya'], ['about', 'Tentang'], ['experience', 'Perjalanan'], ['contact', 'Kontak']].map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
+    <nav className="desktop-nav" aria-label="Navigasi utama">{[['portfolio', 'Karya'], ['awards', 'Piagam'], ['about', 'Tentang'], ['experience', 'Perjalanan'], ['contact', 'Kontak']].map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions"><button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Jeda animasi' : 'Aktifkan animasi'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button><a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Tutup menu' : 'Buka menu'}>{open ? <X /> : <Menu />}</button></div>
-    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Navigasi mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Beranda'], ['portfolio', 'Karya'], ['about', 'Tentang'], ['experience', 'Perjalanan'], ['contact', 'Kontak']].map(([id, label], i) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
+    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Navigasi mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Beranda'], ['portfolio', 'Karya'], ['awards', 'Piagam'], ['about', 'Tentang'], ['experience', 'Perjalanan'], ['contact', 'Kontak']].map(([id, label], i) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
   </header>;
 }
 
@@ -82,19 +124,19 @@ function Hero({ onProject }) {
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -55]);
   return <section id="home" className="hero" ref={ref}>
-    <div className="hero-top"><span>SANDI OKTAVIANA<br/><span className="muted">PERSONAL PORTFOLIO</span></span><span className="availability"><i />BASED IN BEKASI, INDONESIA</span></div>
+    <div className="hero-top"><span>SANDI OKTAVIANA<br/><span className="muted">MAHASISWA INSTITUT TEKNOLOGI SAINS BANDUNG</span></span><span className="availability"><motion.i animate={enabled ? { scale: [1, 1.55, 1], opacity: [1, 0.45, 1] } : {}} transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }} />BASED IN BEKASI, INDONESIA</span></div>
     <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
-    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/sandi-portrait.png" alt="Potret Sandi Oktaviana mengenakan jas biru tua, kemeja putih, dan dasi hitam" width="1024" height="1536" fetchPriority="high" /></motion.div>
+    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><motion.img src="./Asset/img/sandi-portrait.png" alt="Potret Sandi Oktaviana mengenakan jas biru tua, kemeja putih, dan dasi hitam" width="1024" height="1536" fetchPriority="high" animate={enabled ? { y: [0, -8, 0] } : {}} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} /></motion.div>
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
-      <p className="handwriting">Hello, I’m</p><h1 className="display">SANDI<span>.</span></h1><p className="hero-role">SANDI<br />OKTAVIANA</p><p className="hero-description">Berasal dari Cikarang Selatan dan berdomisili di Bekasi. Alumni Pondok Pesantren IIBS El-Azam serta pengajar pengabdian di Pondok Pesantren Etihad.</p>
+      <p className="handwriting">Hello, I’m</p><h1 className="display">SANDI<span>.</span></h1><p className="hero-role">MAHASISWA<br />ITSB BANDUNG</p><p className="hero-description">Mahasiswa Institut Teknologi Sains Bandung asal Cikarang Selatan, berdomisili di Bekasi. Alumni Pondok Pesantren IIBS El-Azam serta pengajar pengabdian di Pondok Pesantren Etihad.</p>
       <Magnetic href="#portfolio" className="primary-link">Lihat karya <ArrowDown size={17}/></Magnetic>
       <span className="hero-location"><MapPin size={12} /> CIKARANG SELATAN, INDONESIA</span>
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
-      <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>Every step.<br />A meaningful story.</p></div>
-      <div className="hero-stats"><div><span className="display">2025</span><p>PENGABDIAN GURU<br/>PONPES ETIHAD</p></div><div><span className="display">1<span>THN</span></span><p>PENGAJAR<br/>PENGABDIAN</p></div><div className="hero-award-stat"><span className="display">IIBS</span><a href="#about" aria-label="Lihat latar pendidikan Sandi">EL-AZAM<ArrowUpRight size={12}/></a></div></div>
+      <div className="hero-manifesto"><motion.span className="crosshair" aria-hidden="true" animate={enabled ? { rotate: 360 } : {}} transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}>✳</motion.span><p>Every step.<br />A meaningful story.</p></div>
+      <div className="hero-stats"><div><span className="display">2025</span><p>PENGABDIAN GURU<br/>PONPES ETIHAD</p></div><div><span className="display">1<span>THN</span></span><p>PENGAJAR<br/>PENGABDIAN</p></div><div className="hero-award-stat"><span className="display">3</span><a href="#awards" aria-label="Lihat piagam dan sertifikat Sandi">PIAGAM &amp;<br/>SERTIFIKAT<ArrowUpRight size={12}/></a></div></div>
     </motion.div>
-    <div className="hero-bottom"><button className="reel-button" onClick={() => featured[0] && onProject(featured[0])} disabled={!featured[0]}><span className="play-circle"><Play size={12} fill="currentColor" /></span>PLAY SHOWREEL<span className="muted">{featured[0] ? 'VFX / CGI' : 'BELUM ADA KARYA'}</span></button><span className="hero-scroll">SCROLL TO DISCOVER <ArrowDown size={13}/></span><span className="edition">BEKASI, INDONESIA</span></div>
+    <div className="hero-bottom"><button className="reel-button" onClick={() => featured[0] && onProject(featured[0])} disabled={!featured[0]}><span className="play-circle"><Play size={12} fill="currentColor" /></span>PLAY SHOWREEL<span className="muted">{featured[0] ? 'VFX / CGI' : 'BELUM ADA KARYA'}</span></button><span className="hero-scroll">SCROLL TO DISCOVER <motion.span style={{ display: 'inline-flex' }} animate={enabled ? { y: [0, 4, 0] } : {}} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}><ArrowDown size={13}/></motion.span></span><span className="edition">BEKASI, INDONESIA</span></div>
   </section>;
 }
 
@@ -138,6 +180,7 @@ function BrandStrip() {
 }
 
 function Portfolio({ onProject }) {
+  const enabled = useContext(MotionContext);
   const [category, setCategory] = useState('Semua');
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -152,19 +195,31 @@ function Portfolio({ onProject }) {
       </div>
       <label className="search-box"><Search size={15}/><span>Cari</span><input aria-label="Cari karya" type="search" placeholder="Judul atau kategori…" value={query} onChange={e => { setQuery(e.target.value); setExpanded(true); setLimit(9); }}/></label>
     </Reveal>
-    <motion.div className="project-grid" layout><AnimatePresence mode="popLayout">{projects.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence></motion.div>
-    {projects.length === 0 && (
-      <div className="empty-state">
-        {archive.length === 0 ? (
-          <p>Daftar karya belum diisi. Karya akan segera ditambahkan.</p>
-        ) : (
-          <>
-            <p>Tidak ada karya untuk “{query}”.</p>
-            <button className="text-link" onClick={() => { setQuery(''); setCategory('Semua'); }}>Reset pencarian <X size={15}/></button>
-          </>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={category}
+        initial={enabled ? { opacity: 0, y: 12 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        exit={enabled ? { opacity: 0, y: -8 } : undefined}
+        transition={{ duration: enabled ? 0.3 : 0, ease: EASE }}
+      >
+        <motion.div className="project-grid" layout>
+          <AnimatePresence mode="popLayout">{projects.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence>
+        </motion.div>
+        {projects.length === 0 && (
+          <div className="empty-state">
+            {archive.length === 0 ? (
+              <p>Daftar karya belum diisi. Karya akan segera ditambahkan.</p>
+            ) : (
+              <>
+                <p>Tidak ada karya untuk “{query}”.</p>
+                <button className="text-link" onClick={() => { setQuery(''); setCategory('Semua'); }}>Reset pencarian <X size={15}/></button>
+              </>
+            )}
+          </div>
         )}
-      </div>
-    )}
+      </motion.div>
+    </AnimatePresence>
     {expanded && results.length > limit && <div className="load-more"><button className="outline-button" onClick={() => setLimit(v => v + 9)}>Tampilkan karya lainnya <Plus size={16}/></button><span>{projects.length} dari {results.length} karya</span></div>}
   </section>;
 }
@@ -176,8 +231,40 @@ const processSteps = [
   ['04', 'THE POLISH', 'Menyatukan warna, ritme, dan suara. Memastikan setiap frame bekerja sebagaimana mestinya.'],
   ['05', 'THE FINAL FRAME', 'Review bersama, sentuhan terakhir, lalu hasil yang siap menemui penontonnya.'],
 ];
-function Breakdown() {
-  const scene = featured.find(p => p.type === 'render');
+function Awards({ onProject }) {
+  const laurelPath = 'M48 94C8 68 9 30 35 5M22 61C8 60 3 49 3 44c12 0 19 6 19 17zm-5-19C5 35 6 23 8 19c11 5 13 14 9 23zm7-20C15 12 20 3 24 0c7 8 6 16 0 22zM31 79C17 79 8 70 7 64c13-2 22 4 24 15zm-3-18c-5-10-2-19 7-25 5 11 1 20-7 25zm10 24c-6-11-4-20 5-27 6 9 5 20-5 27z';
+  const openCertificate = cert => onProject({
+    ...cert,
+    type: 'image',
+    media: cert.pdf,
+    category: 'Piagam & Sertifikat',
+    role: 'Institut Teknologi Sains Bandung',
+  });
+  return <section id="awards" className="recognition section-wrap">
+    <Reveal className="recognition-intro">
+      <span className="eyebrow">SERTIFIKAT &amp; PIAGAM</span>
+      <h2 className="display">PRESTASI &amp;<br/><span className="accent">PENGHARGAAN.</span></h2>
+      <div className="award-total">
+        <svg viewBox="0 0 60 100" aria-hidden="true"><path d={laurelPath} fill="currentColor"/></svg>
+        <span className="display">3</span>
+        <svg viewBox="0 0 60 100" aria-hidden="true"><g transform="translate(60 0) scale(-1 1)"><path d={laurelPath} fill="currentColor"/></g></svg>
+        <span className="award-total-label">SERTIFIKAT &amp; PIAGAM</span>
+      </div>
+      <p>Dokumentasi piagam penghargaan dan sertifikat resmi<br/>Indonesian Science Competition (ISC) 2026.</p>
+      <button className="text-link award-proof" onClick={() => openCertificate(certificates[0])}>LIHAT PIAGAM EMAS<ArrowUpRight size={18}/></button>
+    </Reveal>
+    <div className="recognition-list">
+      <div className="recognition-list-head"><span>PIAGAM &amp; SERTIFIKAT RESMI</span><span>ISC · SEPTEMBER 2026</span></div>
+      <ol id="recognition-list">{awards.map((award, i) => <Reveal as="li" className="recognition-row" key={award.title} delay={i * 0.045}>
+        <span className="award-index">0{i + 1}</span>
+        <div><h3>{award.title}</h3><p>{award.event}</p></div>
+        <button className="text-link" onClick={() => openCertificate(award.cert)} aria-label={`Lihat ${award.title}`}>Lihat<ArrowUpRight size={15}/></button>
+        <span className="award-year display">{award.year}</span>
+      </Reveal>)}</ol>
+    </div>
+  </section>;
+}
+function BreakdownContent({ scene }) {
   const ref = useRef(null);
   const enabled = useContext(MotionContext);
   const [manual, setManual] = useState(false);
@@ -185,30 +272,42 @@ function Breakdown() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   useMotionValueEvent(scrollYProgress, 'change', v => { if (!manual && enabled) setCut(Math.round(90 - v * 80)); });
   const titleX = useTransform(scrollYProgress, [0, 1], [30, -30]);
-  if (!scene) return null;
   const resize = url => url.replace('/upload/', '/upload/c_scale,w_1200,q_auto,f_auto/');
   return <section className="breakdown section-wrap" ref={ref} aria-labelledby="breakdown-title"><Reveal className="breakdown-copy"><span className="eyebrow">A LOOK UNDER THE SURFACE</span><motion.h2 id="breakdown-title" className="display" style={enabled ? { x: titleX } : {}}>FROM RAW.<br/><span className="accent">TO REAL.</span></motion.h2><p>Satu scene. Berlapis proses.<br/>Lihat bagaimana sebuah 3D environment berubah dari bentuk dasar menjadi dunia yang hidup.</p><span className="breakdown-credit">CYBERPUNK ENVIRONMENT / 2025<br/>3D ARTIST · LIGHTING · RENDERING</span></Reveal><Reveal className="comparison"><div className="comparison-stage" style={{'--cut': `${enabled || manual ? cut : 50}%`}}><MediaImage src={resize(scene.renders[0].solid)} alt="Cyberpunk environment sebelum material dan pencahayaan"/><div className="comparison-final"><MediaImage src={resize(scene.renders[0].final)} alt="Cyberpunk environment hasil render akhir"/></div><span className="comparison-label raw-label">SOLID VIEW</span><span className="comparison-label final-label">FINAL RENDER</span><div className="comparison-divider"><span><ChevronLeft size={14}/><ChevronRight size={14}/></span></div><input aria-label="Perbandingan sebelum dan sesudah render" aria-valuetext={`${cut}% solid, ${100-cut}% final render`} type="range" min="0" max="100" value={cut} onChange={e => { setManual(true); setCut(Number(e.target.value)); }}/></div><div className="comparison-caption"><span>GESER UNTUK MELIHAT PROSESNYA</span><span>DRAG / SCROLL</span></div></Reveal></section>;
 }
+function Breakdown() {
+  const scene = featured.find(p => p.type === 'render');
+  if (!scene) return null;
+  return <BreakdownContent scene={scene} />;
+}
+const skills = [
+  { name: 'Pengajaran & Edukasi', Icon: GraduationCap },
+  { name: 'Bahasa Indonesia (Medali Emas ISC 2026)', Icon: BookOpen },
+  { name: 'Bahasa Inggris (ISC 2026)', Icon: Globe },
+  { name: 'Sains & Teknologi (ITSB)', Icon: Atom },
+  { name: 'Komunikasi & Public Speaking', Icon: Mic },
+  { name: 'Penulisan & Karya Visual', Icon: PenTool },
+];
 function About() {
   const enabled = useContext(MotionContext);
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 75%'] });
   return <section id="about" className="about section-wrap" ref={ref}>
-    <Reveal className="about-lead"><div><span className="eyebrow">02 / TENTANG SAYA</span><h2 className="display">BERKARYA DENGAN<br/>DEDIKASI & <span className="accent">MAKNA.</span></h2></div><p>Saya Sandi Oktaviana, berasal dari Cikarang Selatan dan kini berdomisili di Bekasi, Indonesia. Saya menempuh pendidikan SMP dan SMA di Pondok Pesantren IIBS El-Azam, serta mengabdi sebagai guru pengajar di Pondok Pesantren Etihad selama satu tahun pada 2025.</p></Reveal>
+    <Reveal className="about-lead"><div><span className="eyebrow">02 / TENTANG SAYA</span><h2 className="display">BERKARYA DENGAN<br/>DEDIKASI & <span className="accent">MAKNA.</span></h2></div><p>Saya Sandi Oktaviana, mahasiswa Institut Teknologi Sains Bandung yang berasal dari Cikarang Selatan dan kini berdomisili di Bekasi, Indonesia. Saya menempuh pendidikan SMP dan SMA di Pondok Pesantren IIBS El-Azam, serta mengabdi sebagai guru pengajar di Pondok Pesantren Etihad selama satu tahun pada 2025.</p></Reveal>
     <div className="studio-grid">
-      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SERVICE</h3><p className="eyebrow accent">PENDIDIKAN &amp; PENGABDIAN</p><div className="education-row"><strong>Pondok Pesantren IIBS El-Azam</strong><span>SMP</span><p>Sekolah Menengah Pertama.</p></div><div className="education-row"><strong>Pondok Pesantren IIBS El-Azam</strong><span>SMA</span><p>Sekolah Menengah Atas.</p></div><div className="education-row"><strong>Pondok Pesantren Etihad</strong><span>2025 · 1 Tahun</span><p>Pengabdian sebagai Guru Pengajar.</p></div></Reveal>
+      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SERVICE</h3><p className="eyebrow accent">PENDIDIKAN &amp; PENGABDIAN</p><div className="education-row"><strong>Pondok Pesantren IIBS El-Azam</strong><span>SMP</span><p>Sekolah Menengah Pertama.</p></div><div className="education-row"><strong>Pondok Pesantren IIBS El-Azam</strong><span>SMA</span><p>Sekolah Menengah Atas.</p></div><div className="education-row"><strong>Pondok Pesantren Etihad</strong><span>2025 · 1 Tahun</span><p>Pengabdian sebagai Guru Pengajar.</p></div><div className="education-row"><strong>Institut Teknologi Sains Bandung</strong><span>Mahasiswa</span><p>Perguruan Tinggi.</p></div><p className="eyebrow accent skills-heading">KETERAMPILAN &amp; KOMPETENSI</p><div className="skill-icons" role="list" aria-label="Keterampilan dan kompetensi">{skills.map(({ name, Icon }) => <span key={name} className="skill-icon" role="listitem" tabIndex={0} data-label={name} title={name} aria-label={name}><Icon size={20} aria-hidden="true" /></span>)}</div></Reveal>
       <div className="process-panel"><Reveal><h3 className="panel-heading">FROM IDEA TO FINAL FRAME</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled ? scrollYProgress : 1 }}/></div>{processSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
       <Reveal className="quote-panel"><span className="quote-mark display">“</span><blockquote>Berawal dari niat,<br/>pengabdian,<br/><em>hingga karya<br/>yang bermanfaat.</em></blockquote><span className="handwriting">Sandi Oktaviana</span><div className="quote-bottom">BEKASI, INDONESIA<br/>CIKARANG SELATAN.<span className="quote-symbol" aria-hidden="true">✳</span></div></Reveal>
     </div>
   </section>;
 }
 
-function Journey() {
+function Journey({ onProject }) {
   const [open, setOpen] = useState(0);
   return <section id="experience" className="journey section-wrap">
     <Reveal className="section-heading"><div><span className="eyebrow">03 / THE JOURNEY</span><h2>TERUS BELAJAR. TERUS BERKARYA<span className="accent">.</span></h2></div></Reveal>
     <div className="journey-grid"><div className="experience-list">{experiences.map((job, i) => <Reveal className={`experience-row ${open === i ? 'is-open' : ''}`} key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="experience-date">{job.date}</span><span><h3>{job.title}</h3><span className="experience-place">{job.place}</span></span>{open === i ? <Minus size={18}/> : <Plus size={18}/>}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.text}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
-    <Reveal className="awards-panel"><p className="eyebrow">EDUCATION & MILESTONES</p><h3 className="display">ROOTED IN<br/><span className="accent">SERVICE.</span></h3><div className="award-list">{milestones.map((item, i) => <button key={item.title} type="button" disabled style={{ opacity: 1, cursor: 'default' }}><span>{String(i + 1).padStart(2, '0')}</span><span>{item.title}<small>{item.meta}</small></span></button>)}</div></Reveal></div>
+    <Reveal className="awards-panel"><p className="eyebrow">CERTIFICATES &amp; AWARDS</p><h3 className="display">SERTIFIKAT &amp;<br/><span className="accent">PIAGAM.</span></h3><div className="award-list">{certificates.map((cert, i) => <button key={cert.title} onClick={() => onProject({ ...cert, type: 'image', media: cert.pdf, category: 'Piagam & Sertifikat', role: 'Institut Teknologi Sains Bandung' })}><span>{String(i + 1).padStart(2, '0')}</span><span>{cert.title}<small>{cert.subtitle}</small></span><ArrowUpRight size={19}/></button>)}</div></Reveal></div>
   </section>;
 }
 
@@ -275,16 +374,15 @@ function ProjectDialog({ project, onClose }) {
         {isVideo ? <>{!mediaLoaded && <div className="media-loading" role="status">{mediaFailed ? <><p>Preview belum bisa dimuat. Buka sumber aslinya untuk menonton.</p><button className="outline-button" onClick={() => { setMediaFailed(false); setMediaLoaded(false); setRetried(v => v + 1); }}>Coba lagi</button></> : <><span className={enabled ? 'loading-ring' : 'loading-ring paused'}/><p>Memuat film…</p></>}</div>}<iframe key={`${embedMedia}-${retried}`} src={embedType === 'youtube' ? `https://www.youtube-nocookie.com/embed/${embedMedia}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${embedMedia}/preview`} title={project.title} width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onLoad={() => { setMediaLoaded(true); setMediaFailed(false); }} onError={() => setMediaFailed(true)}/></> : <MediaImage src={rendered} alt={project.title} priority/>}
       </div>
       {project.type === 'render' && (availableModes.length > 0 || project.renders.length > 1) && <div className="render-controls"><div role="group" aria-label="Tahap render">{availableModes.map(([mode, label]) => <button key={mode} className={effectiveMode === mode ? 'selected' : ''} onClick={() => setRenderMode(mode)} aria-pressed={effectiveMode === mode}>{label}</button>)}</div>{project.renders.length > 1 && <div className="shot-controls"><button className="icon-button" aria-label="Shot sebelumnya" onClick={() => changeShot((shot - 1 + project.renders.length) % project.renders.length)}><ChevronLeft/></button><span>SHOT {shot + 1} / {project.renders.length}</span><button className="icon-button" aria-label="Shot selanjutnya" onClick={() => changeShot((shot + 1) % project.renders.length)}><ChevronRight/></button></div>}</div>}
-      <div className="dialog-description"><div><h2 id="dialog-title">{project.title}</h2>{project.role && <span className="accent">{project.role}</span>}<p>{project.description}</p></div>{sourceUrl && <a className="outline-button" href={sourceUrl} target="_blank" rel="noopener noreferrer">{project.type === 'website' ? 'Kunjungi website' : 'Buka sumber asli'}<ExternalLink size={15}/></a>}</div>
+      <div className="dialog-description"><div><h2 id="dialog-title">{project.title}</h2>{project.role && <span className="accent">{project.role}</span>}<p>{project.description}</p></div>{sourceUrl && <a className="outline-button" href={sourceUrl} target="_blank" rel="noopener noreferrer">{project.type === 'website' ? 'Kunjungi website' : sourceUrl.endsWith('.pdf') ? 'Buka dokumen PDF' : 'Buka sumber asli'}<ExternalLink size={15}/></a>}</div>
       {isVideo && <p className="embed-note">Jika video dibatasi oleh pemiliknya, gunakan “Buka sumber asli”.</p>}
     </motion.div>
   </motion.div>;
 }
 
 function App() {
-  const reduced = useReducedMotion();
   const [motionOn, setMotionOn] = useState(() => { try { return localStorage.getItem('renando-motion') !== 'off'; } catch { return true; } });
-  const enabled = motionOn && !reduced;
+  const enabled = motionOn;
   const [project, setProject] = useState(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28, restDelta: 0.001 });
@@ -292,16 +390,17 @@ function App() {
   const toggle = () => { setMotionOn(!motionOn); try { localStorage.setItem('renando-motion', motionOn ? 'off' : 'on'); } catch {} };
   const close = React.useCallback(() => setProject(null), []);
   return <MotionContext.Provider value={enabled}>
-    <MotionConfig reducedMotion={enabled ? 'user' : 'always'} transition={{ ease: EASE }}>
+    <MotionConfig reducedMotion={enabled ? 'never' : 'always'} transition={{ ease: EASE }}>
       <a className="skip-link" href="#portfolio">Lewati ke karya</a>
       <motion.div className="reading-progress" style={{ scaleX: enabled ? progress : scrollYProgress }}/>
       <Header enabled={enabled} onToggle={toggle}/>
       <main>
         <Hero onProject={setProject}/>
         <Portfolio onProject={setProject}/>
+        <Awards onProject={setProject}/>
         <Breakdown/>
         <About/>
-        <Journey/>
+        <Journey onProject={setProject}/>
         <Contact onProject={setProject}/>
       </main>
       <footer className="footer">
